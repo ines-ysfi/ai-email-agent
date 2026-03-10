@@ -1,7 +1,10 @@
-import google.generativeai as genai
-from vector_store import search_similar
+import os
+from dotenv import load_dotenv
+from vector_store import search_similar  # import search_similar from your vector store
+import google.generativeai as genai  # switch to new package
 
-genai.configure(api_key="AIzaSyAgoZx42n371ZIZLSRBTRu0KrZ0rt7hqAA")
+load_dotenv()  # load your .env file
+genai.configure(api_key=os.getenv("GENAI_API_KEY"))
 
 model = genai.GenerativeModel("models/gemma-3-12b-it")
 

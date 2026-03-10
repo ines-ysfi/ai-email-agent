@@ -2,7 +2,10 @@ import chromadb
 import google.generativeai as genai
 import os
 
-genai.configure(api_key=os.getenv("AIzaSyAgoZx42n371ZIZLSRBTRu0KrZ0rt7hqAA"))
+from dotenv import load_dotenv  # <-- Add this
+
+load_dotenv()  # Loads variables from .env
+genai.configure(api_key=os.getenv("GENAI_API_KEY"))
 
 client = chromadb.Client()
 collection = client.get_or_create_collection("emails")
